@@ -1,0 +1,44 @@
+#!/usr/bin/expect
+
+set timeout 60
+
+# 1. Upload fixed index.js
+spawn scp /Users/elwalid/Downloads/flora-perfum/deploy/src/index.js root@srv1114522.hstgr.cloud:/root/deploy/src/index.js
+expect {
+  "Are you sure you want to continue connecting" { send "yes\r"; exp_continue }
+  "password:" { send "Louni7777@@@@\r" }
+}
+expect eof
+
+spawn scp /Users/elwalid/Downloads/flora-perfum/deploy/docker-compose.yml root@srv1114522.hstgr.cloud:/root/deploy/docker-compose.yml
+expect {
+  "Are you sure you want to continue connecting" { send "yes\r"; exp_continue }
+  "password:" { send "Louni7777@@@@\r" }
+}
+expect eof
+
+
+
+# 2. Rebuild and Restart
+spawn ssh root@srv1114522.hstgr.cloud
+expect {
+  "Are you sure you want to continue connecting" { send "yes\r"; exp_continue }
+  "password:" { send "Louni7777@@@@\r" }
+}
+
+expect {
+    "#" { send "cd /root/deploy\r" }
+    "$" { send "cd /root/deploy\r" }
+}
+
+expect {
+    "#" { send "docker compose up -d --build\r" }
+    "$" { send "docker compose up -d --build\r" }
+}
+
+expect {
+    "#" { send "exit\r" }
+    "$" { send "exit\r" }
+}
+
+expect eof

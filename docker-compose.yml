@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  zr_telegram_bot:
+    build: ./deploy/src
+    container_name: zr_telegram_bot
+    restart: always
+    environment:
+      - DATABASE_URL=postgresql://user:password@zr_postgres_db:5432/zr_notifications
+      - TELEGRAM_BOT_TOKEN=8044708775:AAGKfpCfYlm2tLZvjKu-vY2ja-RCstoe-Uc
+      - ADMIN_CHAT_ID=826608408
+    ports:
+      - "3000:3000"
+    depends_on:
+      - zr_postgres_db
+    networks:
+      - zr_network
+      - root_default
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.zr-bot.rule=Host(`srv1114522.hstgr.cloud`)"
+      - "traefik.http.routers.zr-bot.entrypoints=websecure"
+      - "traefik.http.routers.zr-bot.tls=true"
+      - "traefik.http.routers.zr-bot.tls.certresolver=mytlschallenge"
+      - "traefik.http.services.zr-bot.loadbalancer.server.port=3000"
+
+  zr_postgres_db:
+    image: postgres:15-alpine
+    container_name: zr_postgres_db
+    restart: always
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=zr_notifications
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - zr_network
+
+volumes:
+  postgres_data:
+
+
+networks:
+  zr_network:
+    driver: bridge
+  root_default:
+    external: true

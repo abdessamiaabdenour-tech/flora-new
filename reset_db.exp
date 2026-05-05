@@ -1,0 +1,26 @@
+#!/usr/bin/expect
+
+set timeout 30
+spawn ssh root@srv1114522.hstgr.cloud
+
+expect {
+  "Are you sure you want to continue connecting" { send "yes\r"; exp_continue }
+  "password:" { send "Louni7777@@@@\r" }
+}
+
+expect {
+    "#" { send "docker exec zr_postgres_db psql -U user -d zr_notifications -c \"TRUNCATE merchants;\"\r" }
+    "$" { send "docker exec zr_postgres_db psql -U user -d zr_notifications -c \"TRUNCATE merchants;\"\r" }
+}
+
+expect {
+    "#" { send "docker exec zr_postgres_db psql -U user -d zr_notifications -c \"UPDATE activation_keys SET is_used = FALSE WHERE key = 'ZR-START';\"\r" }
+    "$" { send "docker exec zr_postgres_db psql -U user -d zr_notifications -c \"UPDATE activation_keys SET is_used = FALSE WHERE key = 'ZR-START';\"\r" }
+}
+
+expect {
+    "#" { send "exit\r" }
+    "$" { send "exit\r" }
+}
+
+expect eof

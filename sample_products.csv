@@ -1,0 +1,5 @@
+name,price,description,image,categories,notes,order,originalPrice,instagramReel
+"Elegant Rose Perfume",4500,"A classic rose scent for special occasions.",https://images.unsplash.com/photo-1541643600914-78b084683601,Floral;Women,Rose;Jasmine;Long-lasting,1,5500,
+"Ocean Breeze Cologne",3500,"Fresh ocean vibes, perfect for summer.",https://images.unsplash.com/photo-1523293188086-b469b9093038,Fresh;Men;Summer,Sea Salt;Citrus,2,,
+"Royal Oud Intense",8000,"Deep and woody oud fragrance.",https://images.unsplash.com/photo-1594035910387-fea4779426e9,Woody;Unisex;Premium,Oud;Amber;Musk,3,10000,https://www.instagram.com/reel/example
+"Vanilla Dreams",4000,"Sweet vanilla with a hint of spice.",https://images.unsplash.com/photo-1615634260167-c8cdede054de,Sweet;Women,Vanilla;Cinnamon,4,,

@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #023E28;
+    --color-secondary: #D4AF37;
+    --color-contact-btn: #023E28;
+    --btn-radius: 9999px;
+  }
+
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    @apply bg-[#F0F2F5] text-flora-900;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+
+  /* Dynamic theme colors — applied via inline style or these utility classes */
+  .bg-theme-primary {
+    background-color: var(--color-primary);
+  }
+
+  .hover\:bg-theme-primary-dark:hover {
+    background-color: var(--color-primary);
+    filter: brightness(0.85);
+  }
+
+  .text-theme-primary {
+    color: var(--color-primary);
+  }
+
+  .border-theme-primary {
+    border-color: var(--color-primary);
+  }
+
+  .bg-theme-secondary {
+    background-color: var(--color-secondary);
+  }
+
+  .text-theme-secondary {
+    color: var(--color-secondary);
+  }
+
+  .bg-theme-contact {
+    background-color: var(--color-contact-btn);
+  }
+
+  .btn-theme-radius {
+    border-radius: var(--btn-radius);
+  }
+
+  .glass-morphism {
+    @apply backdrop-blur-md bg-white/70 border border-white/20;
+  }
+
+  /* Safe area handling for mobile navigation */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@layer components {
+  .rounded-t-admin {
+    @apply rounded-t-[2rem];
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

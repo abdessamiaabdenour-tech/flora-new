@@ -1,0 +1,22 @@
+#!/usr/bin/expect
+
+set timeout 30
+spawn ssh root@srv1114522.hstgr.cloud
+
+expect {
+  "Are you sure you want to continue connecting" { send "yes\r"; exp_continue }
+  "password:" { send "Louni7777@@@@\r" }
+}
+
+# Reset step to waiting_for_api_key so user can retry directly
+expect {
+    "#" { send "docker exec zr_postgres_db psql -U user -d zr_notifications -c \"UPDATE merchants SET step = 'waiting_for_api_key' WHERE step = 'idle';\"\r" }
+    "$" { send "docker exec zr_postgres_db psql -U user -d zr_notifications -c \"UPDATE merchants SET step = 'waiting_for_api_key' WHERE step = 'idle';\"\r" }
+}
+
+expect {
+    "#" { send "exit\r" }
+    "$" { send "exit\r" }
+}
+
+expect eof
