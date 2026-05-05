@@ -1,0 +1,51 @@
+version: '3.8'
+services:
+  zr_telegram_bot:
+    image: node:18-alpine
+    container_name: zr_telegram_bot
+    restart: always
+    working_dir: /app
+    volumes:
+      - ./package.json:/app/package.json
+      - ./index.js:/app/index.js
+      - ./assets:/app/assets
+    environment:
+      - DATABASE_URL=postgresql://user:password@zr_postgres_db:5432/zr_notifications
+      - TELEGRAM_BOT_TOKEN=8044708775:AAGKfpCfYlm2tLZvjKu-vY2ja-RCstoe-Uc
+      - ADMIN_CHAT_ID=826608408
+      - NODE_ENV=production
+    command: sh -c "npm install --omit=dev && node index.js"
+    depends_on:
+      - zr_postgres_db
+    networks:
+      - zr_network
+      - root_default
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.zr-webhook.rule=Host(`srv1114522.hstgr.cloud`) && Path(`/zr-webhook`)"
+      - "traefik.http.routers.zr-webhook.entrypoints=websecure"
+      - "traefik.http.routers.zr-webhook.tls.certresolver=mytlschallenge"
+      - "traefik.http.services.zr-webhook.loadbalancer.server.port=3000"
+      - "traefik.docker.network=root_default"
+
+  zr_postgres_db:
+    image: postgres:15-alpine
+    container_name: zr_postgres_db
+    restart: always
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=zr_notifications
+    volumes:
+      - zr_db_data:/var/lib/postgresql/data
+    networks:
+      - zr_network
+
+networks:
+  zr_network:
+    driver: bridge
+  root_default:
+    external: true
+
+volumes:
+  zr_db_data:

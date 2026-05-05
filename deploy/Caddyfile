@@ -1,0 +1,7 @@
+{
+    email admin@flora-perfum.com
+}
+
+148.230.112.140.sslip.io {
+    reverse_proxy zr_telegram_bot:3000
+}
